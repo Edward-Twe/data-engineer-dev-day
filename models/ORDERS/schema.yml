@@ -1,0 +1,17 @@
+version: 2
+
+sources: 
+  - name: bigquery_source
+    schema: staging
+
+    tables:
+      - name: sales_data_example
+
+models:
+    - name: transformed_orders
+      description: "Orders transformed table"
+      columns:
+          - name: ORDERNUMBER
+            description: "The primary key for this table"
+            tests:
+                - not_null
